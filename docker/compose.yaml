@@ -1,10 +1,10 @@
 services:
-  painel-ssh:
+  sshpuppet:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: painel-ssh:latest
-    container_name: painel-ssh
+    image: sshpuppet:latest
+    container_name: sshpuppet
     restart: unless-stopped
 
     env_file:
