@@ -18,7 +18,7 @@ class Configs:
             sock.close()
 
     @staticmethod
-    def get_machine_user() -> str:
+    def get_username() -> str:
         user: str = getpass.getuser()
         print(f" \x1b[33mUser:\x1b[0m {user}")
 
