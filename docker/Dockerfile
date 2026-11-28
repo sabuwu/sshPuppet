@@ -13,10 +13,12 @@ RUN useradd -m -u 1000 appuser && mkdir -p /app/data && chown -R appuser:appuser
 COPY pyproject.toml .
 RUN uv sync --no-install-project --no-dev
 
-COPY --chown=appuser:appuser src/sshpuppet/__main__.py .
+COPY --chown=appuser:appuser src/ ./src/
+
+ENV PYTHONPATH=/app/src
 
 USER appuser
 
 EXPOSE 8000
 
-CMD ["uv", "run", "--no-dev", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "--no-dev", "--no-sync", "-m", "sshpuppet"]

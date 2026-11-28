@@ -1,13 +1,14 @@
-from sshpuppet.app.conf.configs import Configs
-
 import paramiko as miko
 
-class App:
-    def __init__(self) -> None:
-        self.machine_ip = Configs.get_machine_ip()
-        self.username = Configs.get_username()
-        self.user_password = input(f"[sshPuppet] password for {self.machine_user}: ")
+from sshpuppet.config import Configs
 
+
+class Ssh:
+    def __init__(self) -> None:
+            self.machine_ip = Configs.get_machine_ip()
+            self.username = Configs.get_username()
+            self.user_password = input(f"[sshPuppet] password for {self.machine_user}: ")
+    
     def run_ssh(self, command: str) -> None:
         client = miko.SSHClient()
         client.set_missing_host_key_policy(miko.AutoAddPolicy())
@@ -23,6 +24,3 @@ class App:
             return f" \x1b[31mConnection error:\x1b[0m {str(error)}"
         finally:
             client.close()
-
-    def Start(self) -> None:
-        pass
