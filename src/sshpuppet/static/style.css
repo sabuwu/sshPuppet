@@ -25,6 +25,11 @@ body {
     }
 }
 
+button {
+    background: rgba(255, 255, 255, 0);
+    border-color: rgba(255, 255, 255, 0);
+}
+
 .clock-date {
     display: flex;
     align-items: center;
@@ -85,4 +90,70 @@ body {
     font-weight: 900;
     font-size: clamp(38px, 12vw, 65px);
     line-height: 1;
+}
+
+.favorites-websites {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(92vw, 460px);
+    padding: 15px 20px;
+    padding-right: 25px;
+    margin-top: 20px;
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 2px solid rgba(255, 255, 255, 0.0);
+    box-shadow: 
+        0px -12px 25px -8px rgba(0, 0, 0, 0.25),
+        12px 0px 25px -8px rgba(0, 0, 0, 0.25);
+}
+
+.favorites-websites button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#first-website,
+#second-website,
+#third-website,
+#fourth-website {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+#first-website:hover,
+#second-website:hover,
+#third-website:hover,
+#fourth-website:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.favorites-websites button img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-touch-callout: none;
 }
