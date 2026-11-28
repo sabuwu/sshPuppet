@@ -1,6 +1,5 @@
-def main() -> None:
-    print("Hello from sshpuppet!")
-
+from sshpuppet.app.app import App
 
 if __name__ == "__main__":
-    main()
+    app: App = App()
+    app.Start()
