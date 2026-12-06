@@ -78,24 +78,12 @@ const setShortcut = (button, rawUrl) => {
   const img = document.createElement('img');
   img.alt = domain;
 
-  let step = 0;
-  const sources = [
-    'https://duckduckgo.com' + domain + '.ico',
-    'https://google.com' + domain + '&sz=64',
-    parsedUrl.origin + '/favicon.ico'
-  ];
-
   img.onerror = () => {
-    step++;
-    if (step < sources.length) {
-      img.src = sources[step];
-    } else {
-      img.onerror = null;
-      innerDiv.innerHTML = '<strong>' + domain.charAt(0).toUpperCase() + '</strong>';
-    }
+    img.onerror = null;
+    innerDiv.innerHTML = '<strong>' + domain.charAt(0).toUpperCase() + '</strong>';
   };
 
-  img.src = sources[0];
+  img.src = `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(parsedUrl.origin)}&sz=64`;
 
   innerDiv.innerHTML = '';
   innerDiv.appendChild(img);
